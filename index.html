@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Faisal Akhtar - Full Stack MERN Developer | Building scalable web applications with React, Node.js, MongoDB. Check out my projects and connect with me.">
-  <meta name="keywords" content="Faisal Akhtar, MERN Stack Developer, React Developer, Frontend Engineer, Full Stack Developer, Web Developer, India">
+  <meta name="keywords" content="Faisal Akhtar, Software Developer, React Developer, Frontend Engineer, Full Stack Developer, Web Developer, India">
   <meta name="author" content="Faisal Akhtar">
   <meta name="theme-color" content="#080c12">
-  <title>Faisal Akhtar | MERN Stack Developer - Full Stack Web Development</title>
+  <title>Faisal Akhtar | Software Developer - Full Stack Web Development</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,16 +42,16 @@
     }
     
     [data-theme="light"] {
-      --bg: #f0f4ff;
-      --bg2: #e8eef8;
-      --bg3: #dce5f5;
-      --surface: rgba(0,0,0,0.04);
-      --surface2: rgba(0,0,0,0.07);
-      --border: rgba(0,0,0,0.1);
-      --text: #0f172a;
-      --text2: #475569;
-      --text3: #94a3b8;
-    }
+      --bg: #ffffff;
+      --bg2: #f8f9fa;
+      --bg3: #f0f1f3;
+      --surface: rgba(0,0,0,0.03);
+      --surface2: rgba(0,0,0,0.06);
+      --border: rgba(0,0,0,0.12);
+      --text: #1a1a1a;
+      --text2: #4a4a4a;
+      --text3: #808080;
+    }d
     
     html { scroll-behavior: smooth; }
     
@@ -79,42 +79,22 @@
       box-shadow: 0 0 10px var(--blue);
     }
 
-    /* ── PAGE LOADER ── */
-    #loader {
-      position: fixed; inset: 0; background: var(--bg);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 100000; transition: opacity 0.6s, visibility 0.6s;
-    }
-    
-    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    
-    .loader-inner {
-      display: flex; flex-direction: column; align-items: center; gap: 24px;
-    }
-    
-    .loader-logo {
-      font-size: 2.5rem; font-weight: 800; letter-spacing: -0.02em;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    
-    .loader-bar-wrap { width: 200px; height: 2px; background: var(--border); border-radius: 1px; overflow: hidden; }
-    .loader-bar { height: 100%; background: linear-gradient(90deg, var(--blue3), var(--cyan)); border-radius: 1px; width: 0%; animation: loadProgress 1.5s ease forwards; }
-    
-    @keyframes loadProgress { to { width: 100%; } }
+
 
     /* ── NAVBAR ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
       padding: 0 5%;
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      background: rgba(8,12,18,0.7);
+      background: rgba(255,255,255,0.85);
       border-bottom: 1px solid var(--border);
       transition: all 0.3s;
     }
     
-    [data-theme="light"] nav { background: rgba(240,244,255,0.7); }
+    [data-theme="light"] nav { 
+      background: rgba(255,255,255,0.9);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
     
     .nav-inner {
       max-width: 1200px; margin: 0 auto;
@@ -203,7 +183,10 @@
       overflow-y: auto;
     }
     
-    [data-theme="light"] .mobile-nav { background: var(--bg2); }
+    [data-theme="light"] .mobile-nav { 
+      background: #ffffff;
+      border-right: 1px solid rgba(0,0,0,0.08);
+    }
     
     .mobile-nav.open { 
       display: flex; left: 0; 
@@ -462,6 +445,8 @@
     /* ── ABOUT ── */
     #about { background: var(--bg2); }
 
+    [data-theme="light"] #about { background: #ffffff; }
+
     .about-grid {
       display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; align-items: center;
     }
@@ -473,10 +458,15 @@
       position: relative; overflow: hidden;
     }
 
+    [data-theme="light"] .about-card {
+      background: #f9f9f9;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
     .about-card::before {
       content: ''; position: absolute; top: -50%; left: -50%;
       width: 200%; height: 200%;
-      background: conic-gradient(from 0deg, transparent 340deg, rgba(59,130,246,0.15) 360deg);
+      background: conic-gradient(from 0deg, transparent 340deg, rgba(59,130,246,0.08) 360deg);
       animation: rotateGlow 6s linear infinite;
     }
 
@@ -525,15 +515,20 @@
       transition: all 0.35s; position: relative; overflow: hidden;
     }
 
+    [data-theme="light"] .skill-card {
+      background: #f9f9f9;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
     .skill-card::before {
       content: ''; position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.1), transparent 70%);
+      background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.08), transparent 70%);
       opacity: 0; transition: opacity 0.3s;
     }
 
     .skill-card:hover { 
       border-color: var(--blue); transform: translateY(-6px); 
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 30px rgba(59,130,246,0.1);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 30px rgba(59,130,246,0.1);
     }
 
     .skill-card:hover::before { opacity: 1; }
@@ -555,6 +550,8 @@
     /* ── PROJECTS ── */
     #projects { background: var(--bg2); }
 
+    [data-theme="light"] #projects { background: #f5f5f5; }
+
     .projects-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
       gap: 24px;
@@ -566,15 +563,24 @@
       position: relative; display: flex; flex-direction: column;
     }
 
+    [data-theme="light"] .project-card {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
     .project-card:hover { 
       transform: translateY(-8px); border-color: var(--blue); 
-      box-shadow: 0 30px 80px rgba(0,0,0,0.4), 0 0 40px rgba(59,130,246,0.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15), 0 0 40px rgba(59,130,246,0.1);
     }
 
     .project-thumb {
       height: 200px; position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
       background: linear-gradient(135deg, var(--bg3), var(--bg2));
+    }
+
+    [data-theme="light"] .project-thumb {
+      background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
     }
 
     .project-thumb img {
@@ -653,6 +659,11 @@
       border-radius: var(--radius2); padding: 40px;
     }
 
+    [data-theme="light"] .contact-form {
+      background: #f9f9f9;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
     .form-group { margin-bottom: 20px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
@@ -666,6 +677,13 @@
       border: 1px solid var(--border); border-radius: 12px;
       color: var(--text); font-family: var(--font); font-size: 0.9rem;
       transition: all 0.3s; outline: none; resize: none;
+    }
+
+    [data-theme="light"] input,
+    [data-theme="light"] textarea {
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.12);
+      color: #1a1a1a;
     }
 
     input:focus, textarea:focus { 
@@ -711,6 +729,11 @@
       background: var(--bg); border-top: 1px solid var(--border);
       padding: 60px 5% 40px; text-align: center;
       position: relative; overflow: hidden;
+    }
+
+    [data-theme="light"] footer {
+      background: #ffffff;
+      border-top: 1px solid rgba(0,0,0,0.08);
     }
 
     footer::before {
@@ -813,13 +836,7 @@
 </head>
 <body>
 
-<!-- PAGE LOADER -->
-<div id="loader">
-  <div class="loader-inner">
-    <div class="loader-logo">FA.</div>
-    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
-  </div>
-</div>
+
 
 <!-- SCROLL PROGRESS -->
 <div id="progress-bar"></div>
@@ -946,7 +963,7 @@
       </div>
 
       <div class="about-content reveal">
-        <p>I'm a dedicated full-stack developer with expertise in the MERN stack. My journey started with curiosity about web development, which evolved into building real-world applications used by thousands of users.</p>
+        <p>I'm a dedicated full-stack developer with expertise in the Software. My journey started with curiosity about web development, which evolved into building real-world applications used by thousands of users.</p>
 
         <p>I believe great software combines clean architecture with stunning design. Every project I work on emphasizes performance, scalability, and user experience.</p>
 
@@ -1074,14 +1091,12 @@
     <a href="https://instagram.com/faisal.istic" class="social-btn" target="_blank" rel="noopener">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
     </a>
-    <a href="https://wa.me/919472681608" class="social-btn" target="_blank" rel="noopener">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.27-1.64a11.9 11.9 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.19-1.24-6.18-3.45-8.43zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.72.97.99-3.63-.23-.37a9.85 9.85 0 01-1.52-5.26C2.17 6.48 6.61 2.04 12.05 2.04c2.64 0 5.12 1.03 6.98 2.89a9.83 9.83 0 012.89 6.99c0 5.44-4.43 9.88-9.87 9.88zm5.42-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.46-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.09 4.49.71.31 1.27.5 1.71.64.72.23 1.37.2 1.89.12.58-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
-  </svg>
-</a>
+    <a href="https://wa.me/918090755449?text=Hi%20Faisal%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you." class="social-btn" target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.869 1.171L.39 4.534l1.236 4.566a9.86 9.86 0 00-.856 4.842c0 5.459 4.406 9.909 9.809 9.909 2.655 0 5.148-.994 7.018-2.79a9.87 9.87 0 002.79-7.02c0-5.452-4.406-9.901-9.809-9.901m8.081 18.69c-2.249 1.996-5.213 3.202-8.081 3.202-6.567 0-11.909-5.373-11.909-11.981 0-2.108.547-4.093 1.518-5.83L2.39 21.722h6.306a11.87 11.87 0 005.972-1.606c1.822-.986 3.39-2.387 4.573-3.996.568-.768 1.088-1.587 1.548-2.448.459.861.979 1.68 1.548 2.448 1.183 1.609 2.751 3.01 4.573 3.996a11.87 11.87 0 005.972 1.606h6.305L23.61 5.19c.971 1.737 1.518 3.722 1.518 5.83 0 6.608-5.343 11.981-11.909 11.981-2.868 0-5.832-1.206-8.081-3.202"/></svg>
+    </a>
   </div>
   <div class="footer-copy">
-   <span>Faisal Akhtar</span>. Crafted with ❤️ and lots of ☕
+    © 2026 <span>Faisal Akhtar</span>. Crafted with ❤️ and lots of ☕
   </div>
 </footer>
 
@@ -1089,6 +1104,7 @@
 <button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
+// ── CONFIG ──
 // ── CONFIG ──
 const EMAIL_SERVICE_ID = 'service_2w6xtnj';
 const EMAIL_TEMPLATE_ID = 'template_q9kdd5c';
@@ -1160,9 +1176,18 @@ const projects = [
     github: 'https://github.com/faisalakhtar07/gym-website',
     icon: '💪'
   },
- 
   {
     id: 6,
+    title: 'SHC Gym Fitness',
+    description: 'Complete gym management and membership platform. OTP authentication, membership tiers, and Indian payment integration (UPI, Razorpay).',
+    tags: ['React', 'Node.js', 'Razorpay', 'OTP'],
+    tagColors: ['tag-cyan', 'tag-green', 'tag-purple', 'tag-blue'],
+    url: 'https://faisalakhtar07.github.io/gym-website/',
+    github: 'https://github.com/faisalakhtar07/gym-website',
+    icon: '💪'
+  },
+  {
+    id: 7,
     title: 'School Website',
     description: "Children's Paradise School website. Multi-page static site with admission forms, gallery filtering, and Google Maps integration.",
     tags: ['HTML', 'CSS', 'JavaScript', 'Forms'],
@@ -1192,7 +1217,7 @@ const projects = [
     icon: '📊'
   },
   {
-    id: 10,
+    id: 9,
     title: 'Chat Application',
     description: 'Real-time messaging platform with WebSocket integration. User authentication, message persistence, and active status indicators.',
     tags: ['React', 'Socket.io', 'MongoDB', 'Express'],
@@ -1203,15 +1228,19 @@ const projects = [
   },
 ];
 
-// Initialize EmailJS
-emailjs.init(EMAIL_PUBLIC_KEY);
-
-// ── LOADER ──
-window.addEventListener('load', () => {
+// Initialize EmailJS (with error handling)
+if (typeof emailjs !== 'undefined') {
+  emailjs.init(EMAIL_PUBLIC_KEY);
+} else {
+  console.log('EmailJS will load soon...');
   setTimeout(() => {
-    document.getElementById('loader').classList.add('hidden');
-  }, 1600);
-});
+    if (typeof emailjs !== 'undefined') {
+      emailjs.init(EMAIL_PUBLIC_KEY);
+    }
+  }, 500);
+}
+
+// Loader removed - page loads instantly!
 
 // ── SCROLL PROGRESS ──
 const progressBar = document.getElementById('progress-bar');
@@ -1406,6 +1435,11 @@ async function sendMessage(event) {
   btn.textContent = '⏳ Sending...';
   
   try {
+    // Check if EmailJS is loaded
+    if (typeof emailjs === 'undefined') {
+      throw new Error('EmailJS not loaded');
+    }
+    
     // Send via EmailJS
     const response = await emailjs.send(
       EMAIL_SERVICE_ID,
@@ -1434,7 +1468,7 @@ async function sendMessage(event) {
     }
   } catch (error) {
     console.error('Error sending message:', error);
-    showToast('Failed to send message. Please try again.', 'error');
+    showToast('Failed to send message. Please try again or contact directly on WhatsApp.', 'error');
     btn.classList.remove('loading');
     btn.disabled = false;
     btn.textContent = '✉️ Send Message';
@@ -1453,22 +1487,6 @@ function showToast(message, type = 'info') {
     setTimeout(() => toast.remove(), 300);
   }, 3000);
 }
-
-// -- Page Loader --
-<script>
-  setTimeout(() => {
-    const loader = document.getElementById("loader");
-
-    if (loader) {
-      loader.classList.add("hidden");
-
-      setTimeout(() => {
-        loader.style.display = "none";
-      }, 600);
-    }
-  }, 2000);
-</script>
-
 </script>
 
 </body>
